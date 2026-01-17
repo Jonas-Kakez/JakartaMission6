@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>À propos</title>
+    <style>
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(120deg, #ffdde1, #ee9ca7);
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px;
+            gap: 30px;
+        }
+
+        h2 {
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        h:messages {
+            padding: 12px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .cards-row {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            width: 100%;
+        }
+
+        @media(min-width: 900px) {
+            .cards-row {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        .card {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+        }
+
+        h:panelGrid {
+            width: 100%;
+            gap: 15px;
+        }
+
+        h:outputLabel {
+            font-weight: 600;
+            padding-right: 10px;
+            color: #fff;
+        }
+
+        h:inputText, h:inputSecret {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 10px;
+            box-sizing: border-box;
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            transition: 0.3s, box-shadow 0.3s;
+        }
+
+        h:inputText::placeholder, h:inputSecret::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        h:inputText:focus, h:inputSecret:focus {
+            border-color: #fff;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255,255,255,0.6);
+            background-color: rgba(255,255,255,0.3);
+        }
+
+        h:commandButton {
+            background: linear-gradient(135deg, #ff4e50, #f9d423);
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        h:commandButton i {
+            margin-right: 8px;
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        h:commandButton:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #36d1dc, #5b86e5);
+        }
+
+        h:commandButton:hover i {
+            transform: scale(1.3);
+            color: #fff;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            margin: 40px 0;
+        }
+
+        .logout-card {
+            text-align: center;
+            max-width: 200px;
+            width: 100%;
+            background: linear-gradient(135deg, #ff512f, #dd2476);
+            color: white;
+        }
+
+        .logout-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #dd2476, #ff512f);
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="container">
+
+        <h:messages globalOnly="true" />
+
+        <div class="cards-row">
+            <!-- Carte Profil -->
+            <div class="card">
+                <h2><i class="fa-solid fa-user"></i> Profil utilisateur</h2>
+                <h:form>
+                    <h:panelGrid columns="2" columnClasses="label,value">
+                        <h:outputLabel value="Nom d'utilisateur :" />
+                        <h:inputText value="#{utilisateurBean.utilisateur.username}" readonly="true" />
+
+                        <h:outputLabel value="Email :" />
+                        <h:inputText value="#{utilisateurBean.utilisateur.email}" readonly="true" />
+
+                        <h:outputLabel value="Nom complet :" />
+                        <h:inputText value="#{utilisateurBean.utilisateur.nom}" />
+                    </h:panelGrid>
+
+                    <br/>
+
+                    <h:commandButton value="Modifier le profil" action="#{utilisateurBean.mettreAJourProfil}">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </h:commandButton>
+                </h:form>
+            </div>
+
+            <!-- Carte Mot de passe -->
+            <div class="card">
+                <h2><i class="fa-solid fa-lock"></i> Modifier le mot de passe</h2>
+                <h:form>
+                    <h:panelGrid columns="2" columnClasses="label,value">
+                        <h:outputLabel value="Ancien mot de passe :" />
+                        <h:inputSecret value="#{utilisateurBean.ancienMotDePasse}" />
+
+                        <h:outputLabel value="Nouveau mot de passe :" />
+                        <h:inputSecret value="#{utilisateurBean.nouveauMotDePasse}" />
+                    </h:panelGrid>
+
+                    <br/>
+
+                    <h:commandButton value="Changer le mot de passe" action="#{utilisateurBean.changerMotDePasse}">
+                        <i class="fa-solid fa-key"></i>
+                    </h:commandButton>
+                </h:form>
+            </div>
+        </div>
+
+        <!-- Carte Déconnexion -->
+        <div class="card logout-card">
+            <h:form>
+                <h:commandButton value="Déconnexion" action="#{utilisateurBean.deconnexion}">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </h:commandButton>
+            </h:form>
+        </div>
+
+    </div>
+</h:body>
+</html>

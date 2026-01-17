@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Gestion des Visites</title>
+    <style>
+        /* ---------- Fond et typographie ---------- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e0f7fa, #80deea);
+        }
+
+        h2 {
+            color: #006064;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 28px;
+            text-shadow: 1px 1px 2px #b2ebf2;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #006064;
+            margin: 30px 0;
+        }
+
+        /* ---------- Formulaire ---------- */
+        h:form {
+            background-color: #ffffffcc;
+            padding: 25px;
+            margin: 20px auto;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h:panelGrid {
+            width: 100%;
+        }
+
+        h:outputLabel {
+            font-weight: bold;
+            color: #004d40;
+        }
+
+        h:selectOneMenu {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #004d40;
+        }
+
+        h:commandButton {
+            background-color: #00796b;
+            color: white;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        h:commandButton:hover {
+            background-color: #004d40;
+            transform: translateY(-2px);
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h:messages {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* ---------- Tableau ---------- */
+        h:dataTable {
+            width: 95%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+            background-color: #ffffffcc;
+        }
+
+        h:dataTable th {
+            background-color: #00796b;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        h:dataTable td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: #004d40;
+            font-weight: 500;
+        }
+
+        h:dataTable tr:hover {
+            background-color: #b2dfdb;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <h2>Ajouter une visite</h2>
+
+    <h:form>
+        <h:panelGrid columns="2" cellpadding="10">
+            <h:outputLabel value="Sélectionner un lieu :" for="lieuSelect"/>
+            <h:selectOneMenu id="lieuSelect" value="#{visiteBean.lieuId}" required="true" requiredMessage="Veuillez choisir un lieu">
+                <f:selectItem itemLabel="-- Choisir un lieu --" itemValue="" />
+                <f:selectItems value="#{visiteBean.lieux}" var="lieu"
+                               itemValue="#{lieu.id}" itemLabel="#{lieu.nom}" />
+            </h:selectOneMenu>
+
+            <h:commandButton value="Enregistrer la visite" action="#{visiteBean.enregistrerVisite}" style="grid-column: span 2;"/>
+        </h:panelGrid>
+    </h:form>
+
+    <h:messages globalOnly="true"/>
+
+    <hr/>
+
+    <h2>Liste des visites</h2>
+
+    <h:dataTable value="#{visiteBean.visites}" var="v" border="1" cellpadding="5">
+        <h:column>
+            <f:facet name="header">ID Visite</f:facet>
+            #{v.id}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Utilisateur</f:facet>
+            #{v.utilisateur.username}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Lieu</f:facet>
+            #{v.lieu.nom}
+        </h:column>
+        <h:column>
+            <f:facet name="header">Date de la visite</f:facet>
+            #{v.dateVisite}
+        </h:column>
+    </h:dataTable>
+</h:body>
+</html>
